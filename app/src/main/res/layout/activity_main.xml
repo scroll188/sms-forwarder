@@ -28,8 +28,8 @@
         android:id="@+id/senderInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="np. +48123456789"
-        android:inputType="phone" />
+        android:hint="np. +48123456789 lub DM BOS SA"
+        android:inputType="text" />
 
     <TextView
         android:layout_width="wrap_content"
