@@ -57,10 +57,16 @@ class SmsReceiver : BroadcastReceiver() {
         return (bundle.get("pdus") as? Array<*>) ?: emptyArray<Any>()
     }
 
-    private fun numberMatches(received: String, filter: String): Boolean {
-        val cleanReceived = received.replace(Regex("[^0-9+]"), "")
-        val cleanFilter = filter.replace(Regex("[^0-9+]"), "")
-        return cleanReceived.endsWith(cleanFilter) || cleanFilter.endsWith(cleanReceived)
+        private fun numberMatches(received: String, filter: String): Boolean {
+        val filterIsNumeric = filter.any { it.isDigit() } && filter.all { it.isDigit() || it == '+' || it == ' ' }
+        return if (filterIsNumeric) {
+            val cleanReceived = received.replace(Regex("[^0-9+]"), "")
+            val cleanFilter = filter.replace(Regex("[^0-9+]"), "")
+            cleanFilter.isNotEmpty() && (cleanReceived.endsWith(cleanFilter) || cleanFilter.endsWith(cleanReceived))
+        } else {
+            received.trim().equals(filter.trim(), ignoreCase = true) ||
+                received.contains(filter, ignoreCase = true)
+        }
     }
 
     private fun forwardSms(context: Context, target: String, body: String) {
