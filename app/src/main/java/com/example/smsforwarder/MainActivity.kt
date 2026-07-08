@@ -21,6 +21,13 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        val rootView = findViewById<android.view.View>(android.R.id.content)
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(rootView) { view, insets ->
+        val systemBars = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars())
+        view.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+        insets
+        }
+
         senderInput = findViewById(R.id.senderInput)
         targetInput = findViewById(R.id.targetInput)
         val statusText: TextView = findViewById(R.id.statusText)
